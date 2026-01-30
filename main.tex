@@ -1,0 +1,445 @@
+%Version 3.1 December 2024
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+%%%% Standard Packages
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{subcaption}
+\usepackage{float}       % For [H] placement
+\usepackage{setspace}    % For spacing control
+\usepackage{caption}     % For compact caption spacing
+\usepackage{placeins}
+% Reduce extra white space before/after figures
+\setlength{\intextsep}{5pt}    % default 12pt plus 2pt minus 2pt
+\setlength{\textfloatsep}{5pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{4pt}
+
+\setlength{\parskip}{0pt}     % no vertical gap between paragraphs
+\setlength{\parindent}{0pt} 
+
+\raggedbottom
+
+\begin{document}
+
+\title[A MEDICAL GUIDANCE CHATBOT USING LARGE LANGUAGE MODELS ]{A MEDICAL GUIDANCE CHATBOT USING LARGE LANGUAGE MODELS}
+
+\author*[1]{\fnm{Hanisha} \sur{Bondada}}\email{hanishabondada@gmail.com}
+
+\author[2]{\fnm{M.} \sur{Suneetha}}\email{hodit@vrsiddhartha.ac.in}
+
+\author[3]{\fnm{Teja} \sur{Gulivindhala}}\email{tejagulivindala123@gmail.com}
+
+\affil[1,2,3]{\orgdiv{Department of Information Technology}, \orgname{Siddhartha Academy Of Higher Education}, \orgaddress{\city{Vijayawada}, \postcode{520007}, \state{AP}, \country{India}}}
+
+\abstract{
+To address this growing need for accessible and timely healthcare, an AI-assisted concluding chatbot called Ella has been developed from large models like Mistral 7B, GPT-3, PMC\_LLAMA\_7B, Meditron-3, and Medalpaca-7B. The chatbot focuses on dealing with high waiting times and limited access in remote areas through lightning-fast, reliable, and personalized healthcare responses. Fed with an enormous database consisting of over 20,000 entries in medical Q\&A format, the system employs Characteristic Dialect Handling strategies to translate client symptoms accordingly. Mistral 7B is an open-source model that has been fine-tuned through instructional responses, while GPT-3 is used as an evaluation benchmark via API connectivity. Metrics like BLEU and ROUGE scores proved that Medalpaca-7B outperformed in terms of precision and relevance, outperforming GPT-3, PMC\_LLAMA\_7B, Meditron-3, and Mistral 7B models though it is marginally late in responses. This is an attempt to provide an array of analyses between varied versions of Medical LLMs. It is designed to run seamlessly as an era-defining application combining client backends through Node.js and React.js functionalities. Additionally, it allows functions to translate clients back to healthcare-oriented discussion areas despite being asked off-topic inquiries.The framework ensures that customers receive explanatory and non-diagnostic advice and allows for effective consultations when required. Chatbots can contribute to a simple step forward to integrate AI into healthcare backend systems. It will include work on integrating information in real time, deployment, and studying more LLMs to help improve the performance and access of diagnostics.
+}
+
+
+\keywords{Therapeutic Conclusion Chatbot, Indication Investigation, Mistral 7B, GPT-3, PMC\_LLAMA\_7B, Meditron-3 and Medalpaca-7b.}
+
+\maketitle
+
+\section{Introduction}\label{sec1}
+
+Healthcare may be a critical need, however, many people struggle to get good and reliable medical advice. The use of Artificial Intelligence, particularly in Natural Language Processing, has led to the development of AI-powered chatbots as a potential solution. The current chapter highlights the motivation, background, and problems resolved by our Medical diagnosis chatbot project. The access to healthcare issue is a significant one in both developed and developing countries. Patients in rural or remote areas often have to wait for medical treatment due to lack of transportation, absence of healthcare facilities, and shortage of personnel. On the other hand, even urban healthcare systems are still struggling with constant high patient volumes, thus making waiting times longer and causing doctors to be overworked. \cite{bib1}.
+
+\bigskip
+The development of AI, especially in the consideration of the natural language processing field, presents a bright alternative. The large language models (LLMs) such as Mistral 7B and GPT-3 are capable of understanding and generating text virtually indistinguishable from human writing, thus making them suitable for the simulation of intelligent Medical conversations. \cite{bib2}. This extend indicates to address the potential of such models to develop a robust and responsive Medical chatbot to assist patients in interpreting signals and making informed health decisions, especially when immediate access to an able healthcare professional is not feasible \cite{bib3}. In today's healthcare environment, gaining insight and accurate medical consultation is rather difficult. 
+
+\bigskip 
+The points discussed above show that the chatbot will be able to convey context-aware and symptom-based preparatory healing guidance by using fine-tuned LLMs. The chatbot is designed to be the first point of contact, helping patients to understand their condition and at the same time making sure that an appropriate meeting is facilitated for getting a final decision and treatment. The proposed solution uses the advanced language models that are fine-tuned on the medical domain to ensure accurate and personalized responses. The chatbot will track user-reported side effects in real time, thereby directing the course of treatment that is most relevant while also engaging the patients in the process of building their health awareness. So ultimately, the system is a powerful tool that aids the medical professionals rather than replacing them. Create an AI-powered medical chatbot With a fine-tuned medical model for preliminary diagnosis. Test its accuracy and reliability against medical datasets and expert assessments. Patients can get instant preliminary medical advice through an interactive chatbot. Healthcare providers can use the chatbot to support patient conversations by providing AI-driven symptom analysis.
+
+\section{Literature Survey}\label{sec2}
+
+The medical chatbot based on the LLAMA2 model, consisting of NLP, LangChain, and external medical databases, is presented in this paper. The chatbot, whose performance has been improved by the addition of medical datasets, estimates taking 92\% accuracy in symptom analysis and preliminary diagnosis \cite{bib1}.\\ 
+This research presents D-Care, a GPT-4o powered chatbot, which is able to assist diabetes patients with the help of multi-tone replies, the tones ranging from basic to expert language.\cite{bib2}.
+
+In this paper, the performance of GPT-4o and Claude-3 was evaluated against medical residents in scenarios where the diagnosis was unclear. The outcome not only reinforced the notion that AI must assist and not substitute medical experts but also demonstrated that AI might be able to deal with the uncomplicated cases but gets caught in the uncertain diagnoses.
+\cite{bib3}.
+
+This paper describes an AI-assisted medical chatbot used to predict infectious diseases based on symptoms entered by users. Using ML-based classifiers and interacting with this chatbot, early detection of diseases and relieving pressure on healthcare facilities, especially in cases of outbreaks, can be achieved.\cite{bib4}.
+ This article discusses how machine learning (ML) and deep learning (DL) are revolutionizing healthcare in diagnosis, medical imaging, and wearable technology. It investigates different architectures, such as CNNs, autoencoders, GANs, and reinforcement learning, and their use in medical record analysis, smart devices, and diagnostic imaging
+\cite{bib5}.
+\begin{table}[htbp]
+\centering
+\caption{Comparison of Existing LLM-Based Medical Chatbots}
+\label{tab:comparison}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+
+\small{
+\begin{tabular}{|p{2.4cm}|p{3.0cm}|p{3.2cm}|p{3.4cm}|}
+\hline
+\textbf{Reference} & \textbf{Model / Approach} & \textbf{Main Contribution} & \textbf{Limitation Addressed by Proposed Work} \\
+\hline
+Nawabi et al. \cite{bib2} & LLM-based chatbot for diabetes care (D-Care) & Disease-specific conversational assistance & Limited to a single disease; proposed system extends to \textbf{multi-condition medical guidance} \\
+\hline
+Huang et al. \cite{bib3} & Evaluation of AI clinicians under diagnostic uncertainty & Analysis of uncertainty handling in chatbots & Lacks deployment; proposed work provides a \textbf{fully deployable system} \\
+\hline
+Zhang and Song \cite{bib6} & LLM-based auxiliary diagnosis system & Chronic disease question answering & No system architecture; proposed approach includes \textbf{full-stack implementation} \\
+\hline
+Caruccio et al. \cite{bib8} & ChatGPT vs traditional diagnostic models & Comparative diagnostic performance study & No customization; proposed work applies \textbf{fine-tuning } \\
+\hline
+Puppala et al. \cite{bib10} & Federated GPT-based chatbot (SCAN) & Privacy-preserving healthcare chatbot & High complexity; proposed system offers a \textbf{lighter and scalable design} \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+
+
+
+
+\section{Proposed Methodology}\label{sec3}
+
+The methodology summarizes the planned technique, framework architecture, core modules, algorithms, datasets, and tools utilized for the development of the chatbot for medical Guidance using LLMs such as Mistral 7B, GPT-3, PMC\_LLAMA\_7B, Meditron-3, and Medalpaca-7B.
+
+\subsection{Plan Strategy}\label{subsec3-1}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{System_Architechture.pdf}
+    \caption{System architecture of the medical chatbot.}
+    \label{fig:architecture}
+\end{figure*}
+
+\subsubsection{Information Collection and Preprocessing}\label{subsubsec3-1-1}
+
+The chatbot is trained on a freely accessible dataset from Kaggle titled \textit{AI Restorative Chatbot}, comprising over 20,000 doctor-patient interactions. The dataset includes both patient questions and therapeutic responses, which are cleaned and preprocessed to remove noise such as irrelevant images, inconsistent casing, and unimportant sections. Tokenization is done using appropriate tokenizers from Hugging Face for models like Mistral and GPT-3, PMC\_LLAMA\_7B, and Meditron-3. Instruction-style formatting is used to convert the question-answer pairs into prompt-response formats suitable for fine-tuning.
+
+\subsubsection{Model Stacking and Fine-Tuning}\label{subsubsec3-1-2}
+
+\textbf{Mistral 7B:} The pretrained Mistral 7B show is stacked utilizing Embracing Face's transformers library with AutoModelForCausalLM and AutoTokenizer. It is fine-tuned in Google Colab employing a restorative Q\&A dataset and optimized with instruction-based prompts.
+
+\textbf{GPT-3:} GPT-3 is gotten to through the OpenAI API and utilizing organized JSONL information through the OpenAI CLI. It requires no nearby setup, because it runs on OpenAI's cloud foundation with secure API get to.
+
+\textbf{PMC\_LLAMA\_7B:} Stanford's research team created a medical language model with 7 billion parameters, training it on medical and scientific papers. They used the LLaMA system as the foundation and found it works really well for medical-related tasks, especially when doctors need answers to questions or want to summarize medical information.
+
+\textbf{Meditron-3:} This is a smaller medical-domain language model based on the Gemma-2 architecture with around 2 billion parameters. It is specifically designed for healthcare applications and is trained on biomedical research papers, clinical-style medical text, and medical question–answer datasets. Due to its relatively small size, it is particularly useful in low-compute environments, making it suitable for deployment on resource-constrained systems or edge devices.
+
+\textbf{Medalpaca-7B:} It has 7 billion parameters, this model received specialized training on medical data through the Alpaca method. The purpose behind creating this model is to answer patients’ questions, support doctors’ decision-making, and produce educational material regarding health. Its capability of understanding and responding to commands is very much combined with its large knowledge about medicine.\\
+
+The models received instruction-based learning approach fine-tuning on a medical question-answer dataset. The training took place on Google Colab with an NVIDIA T4 GPU for 4 epochs with a batch size of 8 and a learning rate of $2 \times 10^{-5}$. Standard tokenization and preprocessing methods were employed, and prompts were formulated to associate user-reported symptoms with suitable medical advice.
+\subsubsection{Assessment During Training}\label{subsubsec3-1-3}
+
+In order to thoroughly assess and contrast the performance of all the models training, different evaluation metrics are applied. The BLEU and ROUGE scores are calculated which represent the quality and importance of the linguistic in the generated responses as they compare to the actual answers given by the ground-truth. Latency of response is also measured in order to assess the time-limited performance of the chatbot. 
+
+\subsubsection{Expectation and Client Interaction}\label{subsubsec3-1-4}
+
+After fine-tuning, the chatbot processes real-time user inputs for medical Guidance.It tokenizes user inputs entered through React.js and sends it to the preferred model, like Mistral-7B or models selected, to produce suitable responses. It displays responses to users, and inputs, responses, and times are recorded in a PostgreSQL database. It can also identify unnecessary inputs and guide users to necessary medical inputs.
+
+\subsubsection{Frontend Development}\label{subsubsec3-1-5}
+
+\textbf{User Interface Considerations:}The React.js interface focuses on user experience, incorporating accessibility, input validation, and presenting responses clearly.
+
+\textbf{API Integration Details:} The backend built on Node.js and Python securely connects to the frontend through APIs, making it possible for the chatbot models and the user interface to interact smoothly..
+
+\subsection{Framework Design}\label{subsec3-2}
+
+The Framework design of the proposed medical diagnosis chatbot, which provides support for medical queries by using large language models, through a backend organized in a structured way and an intuitive frontend. The response generation is accomplished with open-source medical LLMs, while GPT-3 is API-based assessment used as a reference model for the purpose of performance comparison.
+
+\subsubsection{Chatbot Interface}\label{subsubsec3-2-1}
+
+The React.js-based chatbot interface delivers a neat and user-friendly experience that allows text and voice inputs simultaneously. The interface has features like typing feedback, chat transcripts, and functional buttons for managing the session.
+
+\subsubsection{Architecture Workflow}\label{subsubsec3-2-2}
+
+Figure~\ref{fig:architecture} gives a clear picture of the workings of the system.The whole process starts with the collection of medical Q\&A data which is then used for the training of different LLMs like Mistral 7B, GPT-3, PMC\_LLAMA\_7B, Meditron-3, and Medalpaca-7B.After the evaluation, the model which performs the best is chosen for deployment. The PostgreSQL database stores the interaction data of the users and the history of the conversations which will be a great help in retrieval and future enhancements on the basis of keywords. A Node.js backend performs the API management while a React frontend is responsible for real-time user interaction. The system is gaining knowledge through user experiences continuously, thus, adapting itself to offer more personalized and exact medical counseling.
+
+\section{Result and Analysis}\label{sec4}
+
+In this part the experiment results of Mistral-7b and GPT-3, PMC\_LLAMA\_7B, Meditron-3, Medalpaca-7b models were summarized briefly. The performance metrics shown include BLEU, ROUGE, LATENCY Scores, and the models are evaluated in their ability to provide answers. The findings indicate both the advantages and the disadvantages of the models and the best scenario for selection is highlighted.
+
+\subsection{Stepwise Depiction of Comes About}\label{subsec4-1}
+
+\subsubsection{BLEU Score (Bilingual Assessment Understudy)}\label{subsubsec4-1-1}
+
+Reason: Measures how closely a machine-generated reaction matches a reference (human) reaction based on n-gram cover.
+
+Equation (for BLEU-N): 
+\begin{equation}
+BLEU = BP \cdot \exp\left(\sum_{n=1}^{N} W_n \log P_n\right)
+\label{eq1}
+\end{equation}
+
+Where:
+\begin{itemize}
+    \item $P_n$ = precision for n-grams
+    \item $W_n$ = weight for each n-gram (usually uniform)
+    \item $BP$ = brevity penalty
+\end{itemize}
+
+\[
+BP = \begin{cases}
+1, & \text{if } c > r \\
+\exp(1 - \frac{r}{c}), & \text{otherwise}
+\end{cases}
+\]
+
+\begin{itemize}
+    \item $c$ = length of candidate response
+    \item $r$ = length of reference response
+\end{itemize}
+
+Elucidation:
+\begin{itemize}
+    \item BLEU closer to 1 = Perfect match
+    \item BLEU closer to 0 = Less similarity
+\end{itemize}
+
+\subsubsection{ROUGE Score (Recall-Oriented Understudy for Gisting Assessment)}\label{subsubsec4-1-2}
+
+Reason: Assesses cover between the created reaction and reference by computing review, accuracy, and F1-score based on n-gram and longest common subsequence (LCS).
+
+Common Sorts:
+\begin{itemize}
+    \item ROUGE-N: Measures n-gram overlap
+    \item ROUGE-L: Measures longest common subsequence (LCS)
+\end{itemize}
+
+Equation (for ROUGE-N Review):
+\begin{equation}
+ROUGE-N = \frac{\sum_{S \in \text{Reference}} \sum_{n-gram \in S} Count_{match}(n-gram)}{\sum_{S \in \text{Reference}} \sum_{n-gram \in S} Count(n-gram)}
+\label{eq2}
+\end{equation}
+
+Elucidation:
+\begin{itemize}
+    \item Higher ROUGE $\rightarrow$ better coverage of important content
+\end{itemize}
+
+\subsubsection{Latency}\label{subsubsec4-1-3}
+
+Reason: Measures the time taken by the show to create a reaction to a client input.
+
+Equation (for Idleness):
+\begin{equation}
+Latency = t_{end} - t_{start}
+\label{eq3}
+\end{equation}
+
+Elucidation:
+\begin{itemize}
+    \item Lower latency = faster response
+    \item Target in healthcare chatbots: $\leq$ 2 seconds (for real-time interactions)
+\end{itemize}
+
+\bigskip
+
+\subsection{Models Performance Comparison}\label{subsec4-2}
+
+\subsubsection{Comparison of Mistral-7B and GPT-3}\label{subsubsec4-2-1}
+
+\begin{figure}[htbp]
+    \centering
+    \vspace{-2mm}
+    \includegraphics[width=0.6\columnwidth]{mistral_vs_gpt3.png}
+    \vspace{-2mm}
+    \caption{Comparison of Mistral-7B and GPT-3 on BLEU, ROUGE, and Latency metrics}
+    \label{fig2}
+    \vspace{-3mm}
+\end{figure}
+A performance comparison of Mistral-7B and GPT-3 is shown in Figure~\ref{fig2}. Mistral-7B scores higher than GPT-3, with BLEU at 0.88 and ROUGE at 0.91, which means it gives more accurate and relevant answers. However, GPT-3 has a faster response time, with a latency of 1.2 seconds compared to 1.9 seconds for Mistral-7B. This comparison emphasizes the balance that has to be made between the quality and the quantity of the output: GPT-3 delivers faster, not so accurate results, and Mistral-7B, on the other hand, is all about accuracy.
+
+\FloatBarrier
+
+\subsubsection{Comparison of Mistral-7B and PMC\_LLAMA\_7B}\label{subsubsec4-2-2}
+
+\begin{figure}[htbp]
+    \centering
+    \vspace{-2mm}
+    \includegraphics[width=0.6\columnwidth]{mistral_vs_pmcllama.png}
+    \vspace{-2mm}
+    \caption{Comparison of Mistral-7B and PMC\_LLAMA\_7B on BLEU, ROUGE, and Latency metrics}
+    \label{fig3}
+    \vspace{-3mm}
+\end{figure}
+
+Figure~\ref{fig3} shows the comparison of Mistral-7B and PMC\_LLAMA\_7B performance through BLEU, ROUGE, and latency . Mistral-7B scores are higher in BLEU and ROUGE (BLEU = 0.88, ROUGE = 0.91) than those of PMC\_LLAMA\_7B (BLEU = 0.83, ROUGE = 0.87). This means the replies are more relevant and correct. PMC\_LLAMA\_7B has a faster response time than Mistral-7B, where 1.5 seconds latency is for the former and 1.9 seconds for the latter. It can be inferred that Mistral-7B focuses on accuracy, while PMC\_LLAMA\_7B focuses on speed.
+
+\FloatBarrier
+
+\subsubsection{Comparison of Mistral-7B and Meditron-3}\label{subsubsec4-2-3}
+
+\begin{figure}[htbp]
+    \centering
+    \vspace{-2mm}
+    \includegraphics[width=0.6\columnwidth]{mistral_vs_meditron.png}
+    \vspace{-2mm}
+    \caption{Comparison of Mistral-7B and Meditron-3 on BLEU, ROUGE, and Latency metrics}
+    \label{fig4}
+    \vspace{-3mm}
+\end{figure}
+
+Figure~\ref{fig4} shows a the quality of Mistral-7B and Meditron-3 using BLEU, ROUGE and latency. The values for both BLEU and ROUGE are higher for Mistral-7B (BLEU = 0.88, ROUGE = 0.91) than for Meditron-3 (BLEU = 0.81, ROUGE = 0.85), which indicates that Mistral-7B generates responses that are more accurate and relevant. When it comes to the speed, Meditron-3 has lower latency of 1.4 seconds, while Mistral-7B has 1.9 seconds latency. Thus, it could be concluded that Mistral-7B is a more accuracy-oriented system whereas Meditron-3 is more responsive in terms of quickness.
+
+\FloatBarrier
+
+\subsubsection{Comparison of Mistral-7B and MedAlpaca-7B}\label{subsubsec4-2-4}
+
+\begin{figure}[htbp]
+    \centering
+    \vspace{-2mm}
+    \includegraphics[width=0.6\columnwidth]{mistral_vs_medalpaca.png}
+    \vspace{-2mm}
+    \caption{Comparison of Mistral-7B and MedAlpaca-7B on BLEU, ROUGE, and Latency metrics}
+    \label{fig5}
+    \vspace{-3mm}
+\end{figure}
+
+Figure~\ref{fig5} shows a a comparison of BLEU, ROUGE, and the latency of Mistral-7B and MedAlpaca-7B. MedAlpaca-7B outperforms Mistral-7B in both BLEU and ROUGE scores by achieving a BLEU of 0.92 and a ROUGE of 0.94, while Mistral-7B's scores are a BLEU of 0.88 and a ROUGE of 0.91. MedAlpaca-7B has a latency of 1.7 seconds while Mistral-7B has a latency of 1.9 seconds. Thus, MedAlpaca-7B not only improved accuracy but also provided faster responses, which makes it suitable for applications that require efficiency without compromising quality.
+
+
+\subsection{Result Analysis}\label{subsec4-3}
+
+\subsubsection{Model Summary}\label{subsubsec4-3-1}
+
+The tool is built on the Mistral-7B, GPT-3, PMC\_LLAMA\_7B, Meditron-3, and Medalpaca-7B models in order to provide medical guidance by analyzing user questions. Each model’s performance was evaluated on a medical Q\&A dataset using mainly BLEU, ROUGE, and latency as metrics. You can find the results on Table~\ref{tab1}.
+
+\begin{table}[h]
+\centering
+\caption{The total comparison scores of all models}\label{tab1}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{BLEU SCORE} & \textbf{ROUGE SCORE} & \textbf{LATENCY (sec)} \\
+\midrule
+MISTRAL-7B & 0.88 & 0.91 & 1.9 \\
+GPT3 & 0.680 & 0.750 & 1.2000 \\
+PMC-LLAMA & 0.74 & 0.87 & 1.7 \\
+MEDITRON3 & 0.7 & 0.79 & 1.6 \\
+MEDALPACA & 0.92 & 0.94 & 1.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Medalpaca-7B was the final model selected because it performed best according to both BLEU (0.92) and ROUGE (0.94) scores showing higher correctness and being very fast (1.7s) at the same time.
+
+\subsubsection{Process and Results}\label{subsubsec4-3-2}
+"Ella" a  Medical conversational bot that assists customers with side effects or wellness issues, as illustrated in Figure~\ref{fig6}. This supports both text and voice input with some easy options to clear or swap messages. The query is then processed by the chatbot, matched against the medical knowledge base, and an accurate response is generated. To ensure reliable health support, the system will only consider medically relevant queries while filtering out messages that are not medically relevant.
+
+Input: A medical question of the user; symptoms or health issues as presented in Figure~\ref{fig6}.
+
+\begin{figure}[H] % H keeps figure fixed here (use capital H)
+    \centering
+    \begin{minipage}[b]{0.46\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure5_4.png}
+        % \caption{Medical Chatbot Interface}
+        % \label{fig6a}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.46\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figure5_6.png}
+        % \caption{Medical Chatbot Providing Health Advice}
+        % \label{fig6b}
+    \end{minipage}
+    \caption{Medical Chatbot Interface and Health Advice}
+    \label{fig6}
+\end{figure}
+
+\section{Conclusion}\label{sec5}
+
+The aim of the research was to create a Medical Guidance Chatbot by refining LLMs using medical Q\&A datasets. The models analyzed were Mistral-7B, GPT-3, PMC\_LLAMA\_7B, Meditron-3, and Medalpaca-7B with respect to the performance measures of BLEU, ROUGE, and latency. The best one was Medalpaca-7B, which statistically scored 0.92 for BLEU, 0.94 for ROUGE, and 1.7 seconds for response time. Therefore, it was the fittest for our purposes. The chatbot was integrated with a React.js interface that allows voice input and filters medical queries, thus enabling easy access for the user. The system's correct answers demonstrate AI's role in assisting the medical field. However, since BLEU and ROUGE primarily focus on text similarity, we aim to carry out clinical evaluations by experts in the future to enhance the reliability of our results.
+
+\backmatter
+
+
+\backmatter
+
+% Slightly increased spacing for better readability
+\begingroup
+\small                                   % Slightly smaller font (standard for refs)
+\setlength{\bibsep}{6pt plus 0.5ex}      % More breathing space between refs
+\setlength{\itemsep}{4pt}                % Adds a bit more vertical gap between items
+\setlength{\parskip}{2pt}                % Gentle space between paragraphs
+
+\begin{thebibliography}{00}
+
+\bibitem{bib1}
+Rahman S A, Zubair M, Akhter N, Uzair M S, Patil S:
+Medical chatbot using LLaMA2.
+\textit{Journal of Advance and Future Research}, vol.~3, no.~2, February 2025.
+
+\bibitem{bib2}
+Nawabi A K, Tolgyesi J, Bianchi E, Toffanin C, Dondi P:
+D-Care: A multi-tone LLM-based chatbot assistant for diabetes patients.
+In \textit{Proceedings of the International Conference on Artificial Intelligence in Healthcare},
+Springer, pp.~1--12, 2024.
+
+\bibitem{bib3}
+Huang R S, Benour A, Kemppainen J, Leung F H:
+The future of AI clinicians: Assessing the modern standard of chatbots and their approach to diagnostic uncertainty.
+\textit{BMC Medical Education}, vol.~24, Article~1133, 2024.
+
+\bibitem{bib4}
+Priya G, Kavitha T, Malathi A, Bhuvaneswari V:
+Medical chatbot: AI-based infectious disease prediction model.
+\textit{International Journal of Scientific Research in Science and Technology}, vol.~11, no.~2, pp.~45--52, 2024.
+
+\bibitem{bib5}
+Rahman A, Tanoy D, Kundu D, Khan M S I, Aishi A A, Sazzad S, Sayduzzaman M, Band S S:
+Machine learning and deep learning in healthcare.
+\textit{Journal of Healthcare Engineering}, pp.~1--18, 2023.
+
+\bibitem{bib6}
+Zhang S, Song J:
+A chatbot-based question and answer system for the auxiliary diagnosis of chronic diseases based on large language models.
+\textit{Scientific Reports}, vol.~14, Article~17118, 2024.
+
+\bibitem{bib7}
+Gabriel S, Puri I, Xu X, Malgaroli M, Ghassemi M:
+Can AI relate? Testing large language model responses for mental health support.\textit{arXiv preprint}, arXiv:2405.12021, 2024.
+
+\bibitem{bib8}
+Caruccio L, et al.:
+Can ChatGPT provide intelligent diagnoses? A comparative study between predictive models and ChatGPT to define a new medical diagnostic bot.
+\textit{Expert Systems with Applications}, vol.~235, Article~121186, 2024.
+
+\bibitem{bib9}
+Prabanand S C, Akilan S, Bhoopesh S J, Ananda Kumar A, Saswin V:
+AI healthcare chatbot system using LLaMA3.
+\textit{International Research Journal of Education and Technology}, vol.~5, no.~1, pp.~12--20, 2024.
+
+
+\bibitem{bib10}
+Puppala S, et al.:
+SCAN: A healthcare personalized chatbot with federated learning based GPT.
+In \textit{Proceedings of the IEEE 48th Annual Computers, Software, and Applications Conference },
+IEEE, Osaka, Japan, pp.~1123--1130, 2024.
+
+\bibitem{bib11}
+Gumilang M A, et al.:
+Development of a mental health chatbot using large language models for Indonesian undergraduates.
+In \textit{Proceedings of the International Conference on Computer, Control, Informatics and its Applications (IC3INA)},
+IEEE, Jakarta, Indonesia, pp.~85--90, 2024.
+
+\bibitem{bib12}
+Reddy V V, Singh T, Muralidharan C:
+HealthBot: An AI-based chatbot using WebSpider and MediGlobe.
+In \textit{Proceedings of the 10th International Conference on Communication and Signal Processing (ICCSP)},
+IEEE, Chennai, India, pp.~742--747, 2024.
+
+
+
+\end{thebibliography}
+
+\endgroup
+
+\end{document}
